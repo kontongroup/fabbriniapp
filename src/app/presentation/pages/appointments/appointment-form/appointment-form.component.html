@@ -1,0 +1,75 @@
+<div class="card p-4 shadow-2 border-round-lg">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+
+  <h2 class="text-2xl font-bold mb-4">
+    {{ isEdit ? 'Editar' : 'Criar' }} Agendamento
+  </h2>
+
+  <form (ngSubmit)="onSubmit()" class="p-fluid formgrid grid">
+
+    <!-- Título -->
+    <div class="field col-12">
+      <label for="title">Título *</label>
+      <input id="title" type="text" pInputText [(ngModel)]="appointment.title" name="title" required
+        placeholder="Ex: Consulta de rotina">
+    </div>
+
+    <!-- Médico -->
+    <div class="field col-12 md:col-6">
+      <label for="doctorId">Médico *</label>
+      <p-dropdown [options]="doctors" [(ngModel)]="appointment.doctorId" name="doctorId" optionLabel="fullName"
+        optionValue="id" placeholder="Selecione o médico" required>
+      </p-dropdown>
+    </div>
+
+    <!-- Paciente -->
+    <div class="field col-12 md:col-6">
+      <label for="patientId">Paciente *</label>
+      <p-dropdown [options]="patients" [(ngModel)]="appointment.patientId" name="patientId" optionLabel="fullName"
+        optionValue="id" placeholder="Selecione o paciente" required>
+      </p-dropdown>
+    </div>
+
+    <!-- Data e hora -->
+    <div class="field col-12 md:col-6">
+      <label for="appointmentDateTime">Data e hora *</label>
+      <p-calendar [(ngModel)]="appointment.appointmentDateTime" name="appointmentDateTime" [showTime]="true"
+        hourFormat="24" required dateFormat="dd/mm/yy" [minDate]="minDate" placeholder="Selecione a data e hora">
+      </p-calendar>
+    </div>
+
+    <!-- Duração -->
+    <div class="field col-12 md:col-6">
+      <label for="durationMinutes">Duração (minutos) *</label>
+      <input id="durationMinutes" type="number" pInputText [(ngModel)]="appointment.durationMinutes"
+        name="durationMinutes" required placeholder="Ex: 30">
+    </div>
+
+    <!-- Status -->
+    <div class="field col-12">
+      <label for="status">Status *</label>
+      <p-dropdown [options]="statuses" [(ngModel)]="appointment.status" name="status" placeholder="Selecione o status"
+        required>
+      </p-dropdown>
+    </div>
+
+    <!-- Observações -->
+   <!--  <div class="field col-12">
+      <label for="notes">Observações</label>
+      <textarea pInputTextarea id="notes" name="notes" [(ngModel)]="appointment.notes" rows="3"
+        placeholder="Informações adicionais (opcional)">
+      </textarea>
+    </div> -->
+
+    <!-- Botões -->
+    <div class="col-12 flex justify-content-end gap-2 mt-4">
+      <button pButton type="button" label="Cancelar" class="p-button-outlined p-button-secondary"
+        title="Cancelar e voltar para a lista" (click)="router.navigate(['/appointments'])">
+      </button>
+
+      <button pButton type="submit" label="Salvar" class="p-button-success" title="Salvar agendamento">
+      </button>
+    </div>
+  </form>
+</div>

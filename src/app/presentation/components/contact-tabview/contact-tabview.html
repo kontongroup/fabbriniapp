@@ -1,0 +1,7 @@
+<p-tabView>
+  @for (tab of tabs; track tab) {
+    <p-tabPanel [header]="tab.header">
+      <ng-container *ngComponentOutlet="tab.component"></ng-container>
+    </p-tabPanel>
+  }
+</p-tabView>

@@ -1,0 +1,119 @@
+<div class="register-container">
+  <p-toast />
+
+  <form [formGroup]="registerForm" class="register-form">
+        <p-image src="assets/images/logo.png" class="logo" alt="Image" width="100%" height="100%" />
+
+    <h2>Cadastro</h2>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          placeholder="Digite seu email"
+          />
+          @if (
+            registerForm.get('email')?.invalid &&
+            registerForm.get('email')?.touched
+            ) {
+            <div
+              class="error-message"
+              >
+              @if (registerForm.get('email')?.errors?.['required']) {
+                <span>
+                  Email é obrigatório.
+                </span>
+              }
+              @if (registerForm.get('email')?.errors?.['email']) {
+                <span>
+                  Email inválido.
+                </span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <input
+            type="password"
+            id="password"
+            formControlName="password"
+            placeholder="Digite sua senha"
+            />
+            @if (
+              registerForm.get('password')?.invalid &&
+              registerForm.get('password')?.touched
+              ) {
+              <div
+                class="error-message"
+                >
+                @if (registerForm.get('password')?.errors?.['required']) {
+                  <span>
+                    Senha é obrigatória.
+                  </span>
+                }
+                @if (registerForm.get('password')?.errors?.['minlength']) {
+                  <span>
+                    Senha deve ter no mínimo 6 caracteres.
+                  </span>
+                }
+                @if (hasPasswordError('noUpperCase')) {
+                  <span>
+                    Senha deve conter pelo menos uma letra maiúscula.
+                  </span>
+                }
+                @if (hasPasswordError('noLowerCase')) {
+                  <span>
+                    Senha deve conter pelo menos uma letra minúscula.
+                  </span>
+                }
+                @if (hasPasswordError('noDigit')) {
+                  <span>
+                    Senha deve conter pelo menos um número.
+                  </span>
+                }
+                @if (hasPasswordError('noNonAlphanumeric')) {
+                  <span>
+                    Senha deve conter pelo menos um caractere especial (ex: !#$%).
+                  </span>
+                }
+              </div>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirme a Senha</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              formControlName="confirmPassword"
+              placeholder="Confirme sua senha"
+              />
+              @if (
+                registerForm.errors?.['mismatch'] &&
+                registerForm.get('confirmPassword')?.touched
+                ) {
+                <div
+                  class="error-message"
+                  >
+                  As senhas não coincidem.
+                </div>
+              }
+            </div>
+
+            <button
+              type="submit"
+              [disabled]="registerForm.invalid"
+              (click)="register()"
+              >
+              Cadastrar
+            </button>
+
+            <div class="form-links">
+              <a routerLink="/auth/login">Já tem conta? Faça login.</a>
+            </div>
+          </form>
+        </div>

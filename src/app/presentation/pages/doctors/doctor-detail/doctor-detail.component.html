@@ -1,0 +1,57 @@
+<div class="card" *ngIf="doctor">
+  <p-toast></p-toast>
+
+  <div class="flex justify-content-between align-items-center mb-4">
+    <h2>Doctor Details</h2>
+    <div class="flex gap-2">
+      <a pButton pRipple icon="pi pi-pencil" label="Edit" 
+         [routerLink]="['/doctors/edit', doctor.id]" class="p-button-primary"></a>
+      <a pButton pRipple icon="pi pi-arrow-left" label="Back" 
+         routerLink="/doctors" class="p-button-secondary"></a>
+    </div>
+  </div>
+
+  <p-card>
+    <div class="grid">
+      <div class="col-12 md:col-4">
+        <div class="text-center mb-4">
+          <img [src]="doctor.profilePicture || 'assets/images/default-profile.png'" 
+               alt="Profile" class="border-circle w-10rem h-10rem shadow-4">
+        </div>
+        <h3 class="text-center">{{ doctor.fullName }}</h3>
+        <p class="text-center">
+          <p-tag [value]="doctor.userType" severity="success"></p-tag>
+        </p>
+      </div>
+
+      <div class="col-12 md:col-8">
+        <div class="grid">
+          <div class="col-12 md:col-6">
+            <h4>Contact Information</h4>
+            <p><strong>Email:</strong> {{ doctor.email }}</p>
+            <p><strong>Phone:</strong> {{ doctor.phoneNumber || '-' }}</p>
+            <p><strong>Address:</strong> {{ doctor.address || '-' }}</p>
+            <p><strong>Date of Birth:</strong> {{ doctor.dateOfBirth | date }}</p>
+          </div>
+
+          <div class="col-12 md:col-6">
+            <h4>Professional Information</h4>
+            <p><strong>License Number:</strong> {{ doctor.licenseNumber || '-' }}</p>
+            <p><strong>Specialty:</strong> {{ doctor.specialty?.name || '-' }}</p>
+          </div>
+
+          <div class="col-12 md:col-6">
+            <h4>Medical Information</h4>
+            <p><strong>Blood Type:</strong> {{ doctor.bloodType || '-' }}</p>
+            <p><strong>Allergies:</strong> {{ doctor.allergies || '-' }}</p>
+          </div>
+
+          <div class="col-12">
+            <h4>Medical History</h4>
+            <p>{{ doctor.medicalHistory || 'No medical history recorded' }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </p-card>
+</div>

@@ -1,0 +1,62 @@
+<p-toolbar>
+  <div class="p-toolbar-group-left">
+    <p-tag [value]="isHost ? 'Host' : 'Guest'" [severity]="isHost ? 'success' : 'info'"></p-tag>
+    <span class="mr-1">Sala: <strong>{{ roomId }}</strong></span>
+    <span class="mr-1">{{ status }}</span>
+    @if(remainingTime > 0){
+    <span class="mr-1">
+      Tempo restante: {{ remainingTime * 1000 | date:'mm:ss':'UTC' }}
+    </span>
+    }
+    @if(remainingTime <= 0 && isHost) { <span class="text-red-500 font-bold">Tempo esgotado!</span>
+      }
+  </div>
+  <div class="p-toolbar-group-right">
+    <button title="Microfone" pButton [icon]="isAudioEnabled ? 'pi pi-microphone' : 'pi pi-ban'" (click)="toggleAudio()"
+      class="p-button-text"></button>
+    <button title="Video" pButton [icon]="isVideoEnabled ? 'pi pi-video' : 'pi pi-ban'" (click)="toggleVideo()"
+      class="p-button-text"></button>
+    <button title="Desligar" pButton icon="pi pi-phone" (click)="hangUp()" class="p-button-danger"></button>
+    <button title="Copiar link" pButton icon="pi pi-link" (click)="copyRoomLink()" class="p-button-text"></button>
+  </div>
+</p-toolbar>
+<div class="videos">
+  <div class="video-panel">
+    <video #localVideo autoplay playsinline></video>
+  </div>
+  <div class="video-panel">
+    <video #remoteVideo autoplay playsinline></video>
+  </div>
+</div>
+
+
+<!-- Área do Chat -->
+<button title="abrir chat" pButton icon="pi pi-comments" (click)="chatVisible = true"
+  class="p-button-rounded p-button-info" style="position:fixed; bottom:1rem; right:1rem; z-index:1000">
+</button>
+<!-- Sidebar do chat -->
+<p-sidebar [(visible)]="chatVisible" position="right" [baseZIndex]="1001" [modal]="false" styleClass="chat-sidebar">
+  <h3>Chat da Sala</h3>
+  <div class="chat-messages">
+    @for (msg of messages; track $index) {
+    <strong>{{ msg.from }}:</strong> {{ msg.text }}
+    <br />
+    }
+  </div>
+  <div class="p-inputgroup p-mt-2">
+    <textarea [(ngModel)]="newMessage" rows="1" pInputTextarea autoResize="true" placeholder="Digite..."></textarea>
+    <button title="enviar mensagem" pButton icon="pi pi-send" (click)="sendMessage()"></button>
+  </div>
+</p-sidebar>
+<!-- Área de Notas -->
+@if(isUserDoctor || isUserAdmin) {
+<p-card header="Anotações da Chamada" class="p-mt-3">
+  <p-editor [(ngModel)]="notes" [style]="{ height: '320px' }" />
+  <div class="p-mt-2">
+    <button title="Salvar anotações" pButton icon="pi pi-save" label="Salvar Anotações" (click)="saveNotes()"
+      class="p-button-success">
+    </button>
+  </div>
+</p-card>
+}
+<p-toast></p-toast>

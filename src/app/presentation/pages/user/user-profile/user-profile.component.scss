@@ -1,0 +1,22 @@
+// src/app/features/users/profile/user-profile.component.scss
+.profile-container {
+  padding: 2rem;
+
+  .p-card {
+    height: 100%;
+    margin-bottom: 1rem;
+
+    .p-avatar {
+      margin-bottom: 1rem;
+    }
+
+    h4 {
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    p {
+      margin-bottom: 0.5rem;
+    }
+  }
+}

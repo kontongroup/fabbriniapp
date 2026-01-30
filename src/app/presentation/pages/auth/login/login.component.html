@@ -1,0 +1,41 @@
+<div class="login-container">
+  <p-toast />
+
+  <form [formGroup]="loginForm" class="login-form">
+    <p-image src="assets/images/logo.png" class="logo" alt="Image" width="100%" height="100%" />
+    <h2>Login</h2>
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" formControlName="email" placeholder="Digite seu email" />
+      @if (
+      loginForm.get('email')?.invalid && loginForm.get('email')?.touched
+      ) {
+      <div class="error-message">
+        Email inválido.
+      </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="password">Senha</label>
+      <input type="password" id="password" formControlName="password" placeholder="Digite sua senha" />
+      @if (
+      loginForm.get('password')?.invalid &&
+      loginForm.get('password')?.touched
+      ) {
+      <div class="error-message">
+        Senha deve ter no mínimo 6 caracteres.
+      </div>
+      }
+    </div>
+
+    <button type="submit" title="Entrar" label="Entrar" class="p-button-success w-full text-center" pButton
+      [disabled]="loginForm.invalid || isSubmit" (click)="login()" [loading]="isSubmit">
+    </button>
+
+    <div class="form-links">
+      <!-- <a routerLink="/auth/forgot-password">Esqueceu sua senha?</a> -->
+      <a routerLink="/auth/register">Criar conta</a>
+    </div>
+  </form>
+</div>

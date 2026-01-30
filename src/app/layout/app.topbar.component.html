@@ -1,0 +1,65 @@
+<div class="layout-topbar" style="background-color: #FFF">
+	
+	<button
+	title="menu"
+	#menubutton
+	class="p-link layout-menu-button layout-topbar-button"
+	(click)="layoutService.onMenuToggle()"
+	>
+	<i class="pi pi-bars" style="color: #000;"></i>
+</button>
+<a class="layout-topbar-logo" [routerLink]="'/home'">
+	<img
+		[src]="
+			'assets/images/' +
+			(layoutService.config().colorScheme === 'light'
+				? 'logo.png'
+				: 'logo.png')
+		"
+		alt="logo"
+	/>
+</a>
+
+	<button
+		#topbarmenubutton
+		title="profile"
+		class="p-link layout-topbar-menu-button layout-topbar-button"
+		(click)="layoutService.showProfileSidebar()"
+	>
+		<i class="pi pi-ellipsis-v"  style="color: #000;"></i>
+	</button>
+
+	<div
+		#topbarmenu
+		class="layout-topbar-menu"
+		[ngClass]="{
+			'layout-topbar-menu-mobile-active':
+				layoutService.state.profileSidebarVisible
+		}"
+	>
+		<span
+			style="
+				color: #000;
+				display: inline-flex;
+				justify-content: center;
+				align-items: center;
+			"
+			>Fabbrini - Telehealth</span
+		>
+
+		<button
+			class="p-link layout-topbar-button"
+			[routerLink]="'/system/profile'"
+		>
+			<i class="pi pi-user" style="color: #000;"></i>
+			<span  style="color: #000;">Perfil</span>
+		</button>
+		<button
+			class="p-link layout-topbar-button"
+			(click)="sair()"
+		>
+			<i class="pi pi-sign-out" style="color: #000;"></i>
+			<span  style="color: #000;">Sair</span>
+		</button>
+	</div>
+</div>

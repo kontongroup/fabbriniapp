@@ -1,0 +1,124 @@
+<div class="card p-4 shadow-2 border-round-lg">
+  <p-toast></p-toast>
+
+  <form #form="ngForm" (ngSubmit)="onSubmit()" class="p-fluid formgrid grid">
+
+    <!-- Nome completo -->
+    <div class="field col-12 md:col-6">
+      <label for="fullName" class="font-bold">Nome completo *</label>
+      <input pInputText id="fullName" name="fullName" [(ngModel)]="formData.fullName" required
+             placeholder="Digite o nome completo" #fullName="ngModel"
+             [ngClass]="{'ng-invalid ng-dirty': fullName.invalid && fullName.touched}">
+      <small *ngIf="fullName.invalid && fullName.touched" class="p-error">Campo obrigatório</small>
+    </div>
+
+    <!-- Email -->
+    <div class="field col-12 md:col-6">
+      <label for="email" class="font-bold">Email *</label>
+      <input pInputText id="email" type="email" name="email" [(ngModel)]="formData.email" required
+             email placeholder="exemplo@email.com" #email="ngModel"
+             [ngClass]="{'ng-invalid ng-dirty': email.invalid && email.touched}">
+      <small *ngIf="email.invalid && email.touched" class="p-error">Email inválido ou obrigatório</small>
+    </div>
+
+    <!-- Telefone -->
+    <div class="field col-12 md:col-6">
+      <label for="phoneNumber" class="font-bold">Telefone</label>
+      <input pInputText id="phoneNumber" name="phoneNumber" [(ngModel)]="formData.phoneNumber"
+             placeholder="(99) 99999-9999" mask="(00) 00000-0000" [dropSpecialCharacters]="false">
+    </div>
+
+    <!-- CPF -->
+    <div class="field col-12 md:col-6">
+      <label for="cpf" class="font-bold">CPF *</label>
+      <input pInputText id="cpf" name="cpf" [(ngModel)]="formData.cpf" required
+             placeholder="000.000.000-00" mask="000.000.000-00" [dropSpecialCharacters]="false"
+             #cpf="ngModel" [ngClass]="{'ng-invalid ng-dirty': cpf.invalid && cpf.touched}">
+      <small *ngIf="cpf.invalid && cpf.touched" class="p-error">CPF obrigatório</small>
+    </div>
+
+    <!-- Data de nascimento -->
+    <div class="field col-12 md:col-6">
+      <label for="dateOfBirth" class="font-bold">Data de nascimento</label>
+      <p-calendar id="dateOfBirth" name="dateOfBirth" [(ngModel)]="formData.dateOfBirth"
+                  [minDate]="minDate" [maxDate]="maxDate" dateFormat="yy-mm-dd"
+                  [showIcon]="true" placeholder="Selecione a data">
+      </p-calendar>
+    </div>
+
+    <!-- CRM -->
+    <div class="field col-12 md:col-6">
+      <label for="crm" class="font-bold">CRM *</label>
+      <input pInputText id="crm" name="crm" [(ngModel)]="formData.crm" required
+             placeholder="Número do CRM" #crm="ngModel"
+             [ngClass]="{'ng-invalid ng-dirty': crm.invalid && crm.touched}">
+      <small *ngIf="crm.invalid && crm.touched" class="p-error">CRM obrigatório</small>
+    </div>
+
+    <!-- Especialidade -->
+    <div class="field col-12 md:col-6">
+      <label for="specialtyId" class="font-bold">Especialidade *</label>
+      <p-dropdown id="specialtyId" name="specialtyId" [(ngModel)]="formData.specialtyId" required
+                  [options]="specialties" optionLabel="name" optionValue="id"
+                  [showClear]="true" placeholder="Selecione a especialidade"
+                  #specialtyId="ngModel"
+                  [ngClass]="{'ng-invalid ng-dirty': specialtyId.invalid && specialtyId.touched}">
+      </p-dropdown>
+      <small *ngIf="specialtyId.invalid && specialtyId.touched" class="p-error">Especialidade obrigatória</small>
+    </div>
+
+    <!-- Tipo sanguíneo -->
+    <div class="field col-12 md:col-6">
+      <label for="bloodType" class="font-bold">Tipo sanguíneo</label>
+      <p-dropdown id="bloodType" name="bloodType" [(ngModel)]="formData.bloodType"
+                  [options]="bloodTypes" [showClear]="true" placeholder="Selecione o tipo sanguíneo">
+      </p-dropdown>
+    </div>
+
+    <!-- Endereço -->
+    <div class="field col-12">
+      <label for="address" class="font-bold">Endereço</label>
+      <textarea pInputTextarea id="address" name="address" [(ngModel)]="formData.address"
+                rows="3" placeholder="Rua, número, bairro, cidade"></textarea>
+    </div>
+
+    <!-- Alergias -->
+    <div class="field col-12">
+      <label for="allergies" class="font-bold">Alergias</label>
+      <textarea pInputTextarea id="allergies" name="allergies" [(ngModel)]="formData.allergies"
+                rows="2" placeholder="Informe se houver"></textarea>
+    </div>
+
+    <!-- Histórico médico -->
+    <div class="field col-12">
+      <label for="medicalHistory" class="font-bold">Histórico médico</label>
+      <textarea pInputTextarea id="medicalHistory" name="medicalHistory" [(ngModel)]="formData.medicalHistory"
+                rows="3" placeholder="Informe se houver"></textarea>
+    </div>
+
+    <!-- Foto de perfil -->
+    <div class="field col-12">
+      <label for="profilePicture" class="font-bold">URL da foto de perfil</label>
+      <input pInputText id="profilePicture" name="profilePicture" [(ngModel)]="formData.profilePicture"
+             placeholder="https://...">
+    </div>
+
+    <!-- Botões -->
+    <div class="col-12 flex justify-content-end gap-2 mt-4">
+      <button pButton pRipple type="button"
+              label="Cancelar"
+              title="Cancelar e voltar"
+              class="p-button-outlined p-button-danger"
+              (click)="onCancel()">
+      </button>
+
+      <button pButton pRipple type="submit"
+              label="Salvar"
+              title="Salvar os dados do médico"
+              class="p-button-success"
+              [disabled]="loading || form.invalid">
+      </button>
+    </div>
+
+  </form>
+</div>

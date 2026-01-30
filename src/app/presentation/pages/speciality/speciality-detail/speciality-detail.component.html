@@ -1,0 +1,27 @@
+<div class="card" *ngIf="specialty">
+  <p-toast></p-toast>
+
+  <div class="flex justify-content-between align-items-center mb-4">
+    <h2>Specialty Details</h2>
+    <div class="flex gap-2">
+      <a pButton pRipple icon="pi pi-pencil" label="Edit" 
+         [routerLink]="['/specialties/edit', specialty.id]" class="p-button-primary"></a>
+      <a pButton pRipple icon="pi pi-arrow-left" label="Back" 
+         routerLink="/specialties" class="p-button-secondary"></a>
+    </div>
+  </div>
+
+  <p-card>
+    <div class="grid">
+      <div class="col-12">
+        <h3>{{ specialty.name }}</h3>
+        <p class="text-color-secondary">Created: {{ specialty.createdAt | date }}</p>
+      </div>
+
+      <div class="col-12">
+        <h4>Description</h4>
+        <p>{{ specialty.description || 'No description provided' }}</p>
+      </div>
+    </div>
+  </p-card>
+</div>

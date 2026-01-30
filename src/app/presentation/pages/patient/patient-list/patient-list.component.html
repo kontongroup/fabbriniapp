@@ -1,0 +1,43 @@
+<div class="card">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+
+  <div class="flex justify-content-between align-items-center mb-4">
+    <h2>Pacientes</h2>
+    <a pButton pRipple icon="pi pi-plus" label="Adicionar" 
+       routerLink="/patients/new" class="p-button-info"></a>
+  </div>
+
+  <p-table [value]="patients" [loading]="loading" [paginator]="true" [rows]="10">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Nome</th>
+        <th>Email</th>
+        <th>Telefone</th>
+        <th>Tipo sanguíneo</th>
+        <th>Contato de emergência</th>
+        <th style="width: 10rem">Opções</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-patient>
+      <tr>
+        <td>{{ patient.fullName }}</td>
+        <td>{{ patient.email }}</td>
+        <td>{{ patient.phoneNumber || '-' }}</td>
+        <td>
+          <p-tag [value]="patient.bloodType || 'Não informado'" 
+                [severity]="getBloodTypeSeverity(patient.bloodType)"></p-tag>
+        </td>
+        <td>{{ patient.emergencyContact || '-' }}</td>
+        <td>
+          <div class="flex gap-2">
+            <a pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-text p-button-primary" 
+               [routerLink]="['/patients/edit', patient.id]"></a>
+            <button title="Deletar pacientes" pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-text p-button-danger" 
+                    (click)="deletePatient(patient)"></button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

@@ -1,0 +1,59 @@
+<p-card *ngIf="appointment" header="Detalhes da Consulta">
+    <div class="p-fluid">
+        <div class="p-field">
+            <label><strong>Título:</strong></label>
+            <span>{{ appointment.title }}</span>
+        </div>
+
+        <div class="p-field">
+            <label><strong>Data/Hora:</strong></label>
+            <span>{{ appointment.appointmentDateTime | date:'dd/MM/yyyy HH:mm' }}</span>
+        </div>
+
+        <div class="p-field">
+            <label><strong>Duração:</strong></label>
+            <span>{{ appointment.durationMinutes }} minutos</span>
+        </div>
+
+        <div class="p-field">
+            <label><strong>Status:</strong></label>
+            <span>{{ getTranslatedStatus(appointment) }}</span>
+        </div>
+
+        <div class="p-field">
+            <label><strong>Médico:</strong></label>
+            <span>{{ appointment.doctorName }}</span>
+        </div>
+
+        <div class="p-field">
+            <label><strong>Paciente:</strong></label>
+            <span>{{ appointment.patientName }}</span>
+        </div>
+
+        <div class="p-field">
+            <label><strong>Notas:</strong></label>
+            <div [innerHTML]="appointment.notes"></div>
+        </div>
+
+        <!-- <div class="p-field">
+            <label><strong>Criado em:</strong></label>
+            <span>{{ appointment.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+        </div>
+
+        <div class="p-field">
+            <label><strong>Atualizado em:</strong></label>
+            <span>{{ appointment.updatedAt | date:'dd/MM/yyyy HH:mm' }}</span>
+        </div> -->
+    </div>
+
+    <!-- 🔑 Botões de ação -->
+    <ng-template pTemplate="footer">
+        <button title="Voltar" pButton label="Voltar" icon="pi pi-arrow-left" class="p-button-secondary mr-2"
+            (click)="goBack()">
+        </button>
+
+        <button pButton title="Editar consulta" label="Editar Consulta" icon="pi pi-pencil" class="p-button-warning"
+            (click)="editAppointment()">
+        </button>
+    </ng-template>
+</p-card>

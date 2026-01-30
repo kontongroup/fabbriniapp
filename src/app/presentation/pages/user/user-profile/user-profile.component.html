@@ -1,0 +1,88 @@
+<!-- src/app/features/users/profile/user-profile.component.html -->
+<div class="profile-container">
+  @if (loading) {
+    <p-progressSpinner></p-progressSpinner>
+  }
+  @else if (user) {
+    <div class="grid">
+      <div class="col-12 md:col-4">
+        <p-card>
+          <div class="flex flex-column align-items-center gap-3">
+            <p-avatar 
+              [image]="user.profilePicture || 'assets/images/default-avatar.png'" 
+              size="xlarge" 
+              shape="circle">
+            </p-avatar>
+            <h2>{{ user.fullName }}</h2>
+            <p-tag 
+              [value]="user.userType" 
+              [severity]="getUserTypeSeverity(user.userType)">
+            </p-tag>
+          </div>
+
+          <p-divider></p-divider>
+
+          <div class="grid">
+            <div class="col-12">
+              <h4>Contact Information</h4>
+              <p><i class="pi pi-envelope mr-2"></i> {{ user.email }}</p>
+              @if (user.phoneNumber) {
+                <p><i class="pi pi-phone mr-2"></i> {{ user.phoneNumber }}</p>
+              }
+              @if (user.address) {
+                <p><i class="pi pi-map-marker mr-2"></i> {{ user.address }}</p>
+              }
+            </div>
+          </div>
+        </p-card>
+      </div>
+
+      <div class="col-12 md:col-8">
+        <p-card header="Profile Details">
+          <div class="grid">
+            <div class="col-12 md:col-6">
+              <h4>Basic Information</h4>
+              <p><strong>Date of Birth:</strong> {{ formatDate(user.dateOfBirth) }}</p>
+              
+              @if (user.userType === 'Doctor' && user.licenseNumber) {
+                <p><strong>License Number:</strong> {{ user.licenseNumber }}</p>
+              }
+            </div>
+
+            @if (user.userType === 'Patient') {
+              <div class="col-12 md:col-6">
+                <h4>Medical Information</h4>
+                @if (user.bloodType) {
+                  <p><strong>Blood Type:</strong> {{ user.bloodType }}</p>
+                }
+                @if (user.allergies) {
+                  <p><strong>Allergies:</strong> {{ user.allergies }}</p>
+                }
+              </div>
+            }
+          </div>
+
+          @if (user.userType === 'Doctor' && user.specialty) {
+            <p-divider></p-divider>
+            <h4>Specialty Information</h4>
+            <p><strong>Specialty:</strong> {{ user.specialty.name }}</p>
+            @if (user.specialty.description) {
+              <p><strong>Description:</strong> {{ user.specialty.description }}</p>
+            }
+          }
+
+          @if (user.medicalHistory) {
+            <p-divider></p-divider>
+            <h4>Medical History</h4>
+            <p>{{ user.medicalHistory }}</p>
+          }
+        </p-card>
+      </div>
+    </div>
+  }
+  @else {
+    <p-card>
+      <h2>User not found</h2>
+    </p-card>
+  }
+</div>

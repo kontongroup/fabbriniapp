@@ -1,0 +1,50 @@
+<div class="card p-4 shadow-2 border-round-lg">
+  <p-toast></p-toast>
+
+  <form #form="ngForm" (ngSubmit)="onSubmit()" class="p-fluid formgrid grid">
+
+    <!-- Nome da especialidade -->
+    <div class="field col-12 md:col-6">
+      <label for="name" class="font-bold">Nome da especialidade <span class="text-red-500">*</span></label>
+      <input pInputText id="name"
+             name="name"
+             [(ngModel)]="formData.name"
+             required
+             placeholder="Ex: Cardiologia"
+             #name="ngModel"
+             [ngClass]="{'ng-invalid ng-dirty': name.invalid && name.touched}">
+      <small *ngIf="name.invalid && name.touched" class="p-error">
+        O nome é obrigatório
+      </small>
+    </div>
+
+    <!-- Descrição -->
+    <div class="field col-12">
+      <label for="description" class="font-bold">Descrição</label>
+      <textarea pInputTextarea id="description"
+                name="description"
+                [(ngModel)]="formData.description"
+                rows="4"
+                placeholder="Descrição da especialidade (opcional)">
+      </textarea>
+    </div>
+
+    <!-- Botões -->
+    <div class="col-12 flex justify-content-end gap-2 mt-4">
+      <button pButton pRipple type="button"
+              label="Cancelar"
+              title="Cancelar e voltar para a lista de especialidades"
+              class="p-button-outlined p-button-danger"
+              (click)="onCancel()">
+      </button>
+
+      <button pButton pRipple type="submit"
+              [label]="specialtyId ? 'Atualizar' : 'Salvar'"
+              [title]="specialtyId ? 'Atualizar especialidade existente' : 'Salvar nova especialidade'"
+              class="p-button-success"
+              [disabled]="loading || form.invalid">
+      </button>
+    </div>
+
+  </form>
+</div>

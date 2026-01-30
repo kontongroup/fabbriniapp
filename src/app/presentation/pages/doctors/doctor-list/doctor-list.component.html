@@ -1,0 +1,64 @@
+<div class="card p-4 shadow-2 border-round-lg">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+
+  <!-- Cabeçalho -->
+  <div class="flex justify-content-between align-items-center mb-4">
+    <h2 class="text-2xl font-bold">Médicos</h2>
+    <div class="flex gap-2">
+      <p-dropdown [options]="specialties" optionLabel="name" optionValue="id" [(ngModel)]="selectedSpecialtyId"
+        placeholder="Filtrar por especialidade" (onChange)="filterBySpecialty()" class="w-15rem">
+      </p-dropdown>
+
+      <button pButton pRipple icon="pi pi-download" label="Exportar CSV" title="Exportar lista de médicos"
+        class="p-button-outlined p-button-secondary" (click)="exportCSV(table)">
+      </button>
+
+      <a pButton pRipple icon="pi pi-plus" label="Adicionar Médico" title="Cadastrar novo médico"
+        routerLink="/doctors/new" class="p-button-info"></a>
+    </div>
+  </div>
+
+  <!-- Tabela -->
+  <p-table #table [value]="filteredDoctors" [loading]="loading" [paginator]="true" [rows]="10" responsiveLayout="scroll"
+    dataKey="id" class="p-datatable-sm">
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Nome</th>
+        <th>Email</th>
+        <th>Telefone</th>
+        <th>Tipo</th>
+        <th>Especialidade</th>
+        <th>CRM</th>
+        <th style="width: 10rem">Ações</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-doctor>
+      <tr>
+        <td>{{ doctor.fullName }}</td>
+        <td>{{ doctor.email }}</td>
+        <td>{{ doctor.phoneNumber || '-' }}</td>
+        <td>
+          <p-tag [value]="doctor.userType" [severity]="getUserTypeSeverity(doctor.userType)">
+          </p-tag>
+        </td>
+        <td>{{ doctor.specialty?.name || '-' }}</td>
+        <td>{{ doctor.licenseNumber || '-' }}</td>
+        <td>
+          <div class="flex gap-2 justify-content-center">
+            <a pButton pRipple icon="pi pi-pencil" title="Editar médico"
+              class="p-button-rounded p-button-text p-button-primary" [routerLink]="['/doctors/edit', doctor.id]">
+            </a>
+
+            <button pButton pRipple icon="pi pi-trash" title="Excluir médico"
+              class="p-button-rounded p-button-text p-button-danger" (click)="deleteDoctor(doctor)">
+            </button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+</div>

@@ -1,0 +1,59 @@
+<div class="card p-4 shadow-2 border-round-lg">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+
+  <!-- Cabeçalho -->
+  <div class="flex justify-content-between align-items-center mb-4">
+    <h2 class="text-2xl font-bold">Gestão de Usuários</h2>
+    <button pButton icon="pi pi-user-plus" label="Adicionar usuário"
+            class="p-button-success"
+            title="Cadastrar novo usuário"
+            (click)="addUser()">
+    </button>
+  </div>
+
+  <!-- Tabela -->
+  <p-table [value]="users" [loading]="isLoading" [paginator]="true" [rows]="10" responsiveLayout="scroll">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Nome</th>
+        <th>Email</th>
+        <th>Tipo</th>
+        <th>Criado em</th>
+        <th class="text-center" style="width: 10rem">Ações</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-user>
+      <tr>
+        <td>{{ user.fullName }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ getRole(user.userType) }}</td>
+        <td>{{ user.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+        <td>
+          <div class="flex gap-2 justify-content-center">
+            <button pButton icon="pi pi-pencil"
+                    class="p-button-sm p-button-info"
+                    title="Editar usuário"
+                    (click)="editUser(user.id)">
+            </button>
+
+            <button pButton icon="pi pi-trash"
+                    class="p-button-sm p-button-danger"
+                    title="Excluir usuário"
+                    (click)="confirmDelete(user.id)">
+            </button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="5" class="text-center text-muted py-4">
+          Nenhum usuário encontrado.
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

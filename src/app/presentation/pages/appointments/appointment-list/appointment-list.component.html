@@ -1,0 +1,76 @@
+<div class="card p-4 shadow-2 border-round-lg">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+
+  <!-- Cabeçalho -->
+  <div class="flex justify-content-between align-items-center mb-4">
+    <h2 class="text-2xl font-bold">Meus agendamentos</h2>
+    @if (hasRole()) {
+    <button pButton icon="pi pi-plus" label="Criar agendamento" routerLink="/appointments/new" class="p-button-success"
+      title="Criar novo agendamento">
+    </button>
+    }
+  </div>
+
+  <!-- Tabela -->
+  <p-table [value]="appointments" [paginator]="true" [rows]="10" [loading]="isLoading" responsiveLayout="scroll"
+    dataKey="id" class="p-datatable-sm">
+
+    <!-- Cabeçalho da tabela -->
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Consulta</th>
+        <th>Dia e hora</th>
+        <th>Duração</th>
+        <th>Paciente</th>
+        <th>Doutor</th>
+        <th>Status</th>
+        <th class="text-center" style="width: 10rem">Ações</th>
+      </tr>
+    </ng-template>
+
+    <!-- Corpo da tabela -->
+    <ng-template pTemplate="body" let-appointment>
+      <tr>
+        <td>{{ appointment.title }}</td>
+        <td>{{ appointment.appointmentDateTime | date:'dd/MM/yyyy HH:mm' }}</td>
+        <td>{{ appointment.durationMinutes }} min</td>
+        <td>{{ appointment.patientName }}</td>
+        <td>{{ appointment.doctorName }}</td>
+        <td>
+          <p-tag [value]="getTranslatedStatus(appointment)" [severity]="getStatusSeverity(appointment.status)">
+          </p-tag>
+        </td>
+        <td>
+          <div class="flex gap-2 justify-content-center">            
+            @if(appointment.status === 0) {
+            <button pButton icon="pi pi-video" class="p-button-sm p-button-help" title="Entrar na chamada"
+              (click)="joinVideoCall(appointment.id)">
+            </button>
+            }
+
+            <button pButton icon="pi pi-eye" class="p-button-sm p-button-info" title="Visualizar detalhes"
+              [routerLink]="['/appointments/detail', appointment.id]">
+            </button>
+
+            @if(canDelete(appointment)){
+            <button pButton icon="pi pi-trash" class="p-button-sm p-button-danger" title="Excluir agendamento"
+              (click)="deleteAppointment(appointment.id)">
+            </button>
+            }
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <!-- Mensagem de vazio -->
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="7" class="text-center text-muted py-4">
+          Nenhum agendamento encontrado.
+        </td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+</div>

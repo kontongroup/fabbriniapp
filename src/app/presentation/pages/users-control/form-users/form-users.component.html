@@ -1,0 +1,46 @@
+<div class="card p-4 shadow-2 border-round-lg">
+  <p-toast></p-toast>
+
+  <h2 class="text-2xl font-bold mb-4">
+    {{ isEdit ? 'Editar Usuário' : 'Cadastrar Usuário' }}
+  </h2>
+
+  <form (ngSubmit)="onSubmit()" class="p-fluid formgrid grid">
+
+    <!-- Nome -->
+    <div class="field col-12">
+      <label for="fullName">Nome do usuário *</label>
+      <input id="fullName" pInputText [(ngModel)]="user.fullName" name="fullName" required
+             placeholder="Digite o Nome do usuário">
+    </div>
+
+    <!-- Email -->
+    <div class="field col-12">
+      <label for="email">Email *</label>
+      <input id="email" pInputText [(ngModel)]="user.email" name="email" required
+             placeholder="exemplo@email.com">
+    </div>
+
+    <!-- Tipo de usuário -->
+    <div class="field col-12">
+      <label for="userType">Tipo de usuário *</label>
+      <p-dropdown [options]="userRoles" [(ngModel)]="user.userType" name="userType"
+                  placeholder="Selecione o tipo" required>
+      </p-dropdown>
+    </div>
+
+    <!-- Botões -->
+    <div class="col-12 flex justify-content-end gap-2 mt-4">
+      <button pButton type="button" label="Cancelar"
+              class="p-button-outlined p-button-secondary"
+              title="Cancelar e voltar"
+              (click)="router.navigate(['/user-control'])">
+      </button>
+
+      <button pButton type="submit" label="Salvar"
+              class="p-button-success"
+              title="Salvar usuário">
+      </button>
+    </div>
+  </form>
+</div>
